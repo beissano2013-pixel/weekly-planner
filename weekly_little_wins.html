@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Weekly Little Wins</title>
+<style>
+:root{
+ --bg:#f7f0e8;--paper:#fffdf9;--cream:#f4e9dc;--brown:#765943;
+ --deep:#493629;--muted:#9b8878;--line:#eadbca;--accent:#b88d6b;
+ --accent2:#d8b99e;--rose:#d7a5a0;--shadow:0 12px 34px rgba(91,65,43,.09)
+}
+*{box-sizing:border-box}
+body{margin:0;padding:28px 15px 48px;background:
+ radial-gradient(circle at 8% 8%,#efe0d0 0,transparent 27%),
+ radial-gradient(circle at 92% 88%,#f0e3d7 0,transparent 30%),var(--bg);
+ color:var(--deep);font-family:ui-rounded,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:880px;margin:auto}
+header{text-align:center;margin:8px 0 22px}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brown);font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(35px,7vw,52px);font-weight:500;margin:9px 0 5px}
+.sub{margin:0;color:var(--muted);font-size:14px}
+.fandoms{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:15px}
+.chip{border:1px solid var(--line);background:#fffaf4;color:var(--brown);padding:6px 11px;border-radius:99px;font-size:11px;font-weight:700}
+.quote{background:#f0e4d8;border:1px solid #e5d3c1;border-radius:19px;padding:15px 18px;text-align:center;margin:0 0 17px;box-shadow:var(--shadow)}
+.quote small{display:block;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-size:10px;font-weight:800;margin-bottom:6px}
+#quoteText{font-family:Georgia,serif;font-size:18px;font-style:italic}
+.panel{background:rgba(255,253,249,.96);border:1px solid var(--line);border-radius:22px;padding:19px;box-shadow:var(--shadow);margin-bottom:16px}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.weeklabel{font-weight:800;font-size:14px}
+.muted{color:var(--muted);font-size:12px}
+.progress{margin:15px 0 3px}
+.prow{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:7px}
+.track{height:9px;background:#eee2d6;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#c9a98c,#a77d5c);border-radius:99px;transition:width .2s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.section{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fffefa;min-width:0}
+.sectionhead{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.emoji{font-size:19px}
+.sectiontitle{font-family:Georgia,serif;font-size:19px;font-weight:600;flex:1}
+.count{font-size:10px;color:var(--muted);white-space:nowrap}
+.tasks{display:flex;flex-direction:column;gap:8px}
+.task{display:flex;align-items:center;gap:9px;padding:8px 9px;border:1px solid #f0e6dc;border-radius:12px;background:#fff}
+.task input{appearance:none;width:18px;height:18px;border:1.5px solid #c4a78e;border-radius:6px;flex:none;margin:0;display:grid;place-items:center;cursor:pointer}
+.task input:checked{background:#a98465;border-color:#a98465}
+.task input:checked:after{content:"✓";color:white;font-size:12px;font-weight:900}
+.task label{font-size:12px;flex:1;cursor:pointer;overflow-wrap:anywhere}
+.task.done label{color:#b4a79b;text-decoration:line-through}
+.iconbtn{border:0;background:transparent;color:#b7a391;font-size:16px;cursor:pointer;padding:0 2px;line-height:1}
+.iconbtn:hover{color:#805d43}
+.addtask{display:flex;gap:6px;margin-top:9px}
+.addtask input,.notes{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:#fffdfa;color:var(--deep);font:inherit;outline:none}
+.addtask input{padding:8px 9px;font-size:12px}
+.addtask input:focus,.notes:focus{border-color:#b99476;box-shadow:0 0 0 3px #f3e8dd}
+.addbtn{border:0;background:#a98465;color:white;border-radius:10px;padding:0 11px;font-weight:800;cursor:pointer}
+.noteshead{font-family:Georgia,serif;font-size:20px;margin:0 0 9px}
+.notes{resize:vertical;min-height:95px;padding:11px;font-size:13px;line-height:1.5}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.softbtn{border:1px solid var(--line);background:#fffaf4;color:var(--brown);border-radius:11px;padding:9px 12px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.softbtn:hover{background:var(--cream)}
+footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.6;margin:17px 10px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.panel{padding:15px}.section{padding:13px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+ <div class="kicker">your week, your pace ♡</div>
+ <h1>My Weekly Little Wins</h1>
+ <p class="sub">A cozy space for the things you want to make time for.</p>
+ <div class="fandoms">
+  <span class="chip">⚡ Wizarding-world magic</span>
+  <span class="chip">🏹 Panem-inspired courage</span>
+  <span class="chip">🎧 JYT corner</span>
+ </div>
+</header>
+<div class="quote"><small>your quote for this week</small><div id="quoteText"></div></div>
+<section class="panel">
+ <div class="summary">
+  <div><div class="weeklabel" id="weekLabel">This week</div><div class="muted">No daily boxes — just tick things off whenever you do them.</div></div>
+  <div class="muted" id="count">0 completed</div>
+ </div>
+ <div class="progress">
+  <div class="prow"><span>Weekly progress</span><span id="percent">0%</span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+ </div>
+</section>
+<div class="grid" id="sections"></div>
+<section class="panel" style="margin-top:16px">
+ <h2 class="noteshead">A little notes corner ✎</h2>
+ <textarea class="notes" id="notes" placeholder="Reminders, ideas, little thoughts..."></textarea>
+ <div class="actions">
+  <span class="muted">Notes are saved for this week.</span>
+  <button class="softbtn" id="clearChecks" type="button">Uncheck this week's tasks</button>
+ </div>
+</section>
+<footer>Tasks stay here; checkmarks and notes reset automatically when a new week begins.<br>Saved in this browser on this device. A gentle reminder: you don't have to do everything. 🤎</footer>
+</main>
+<script>
+(() => {
+ const sectionsData = [
+  {id:"school",name:"School",emoji:"📚",tasks:["Finish homework","Review lessons"]},
+  {id:"crochet",name:"Crochet",emoji:"🧶",tasks:["Work on a crochet project"]},
+  {id:"programming",name:"Programming",emoji:"💻",tasks:["Practise Python","Learn something new about coding"]},
+  {id:"drawing",name:"Drawing",emoji:"🎨",tasks:["Practise drawing"]},
+  {id:"calisthenics",name:"Calisthenics",emoji:"🤸",tasks:["Calisthenics session"]},
+  {id:"german",name:"German",emoji:"🇩🇪",tasks:["Practise German","Learn new vocabulary"]},
+  {id:"care",name:"Personal care",emoji:"🌷",tasks:["Follow my skincare routine","Follow my haircare routine"]},
+  {id:"reading",name:"Books & reading",emoji:"📖",tasks:["Update my reading progress","Write down books I want to read"]}
+ ];
+ const quotes=[
+  "Small steps still move you forward.",
+  "Make room for the things that make you feel like you.",
+  "You don't have to do it all to make it count.",
+  "A little progress is still progress.",
+  "Let this week be yours, one small win at a time.",
+  "Create a life that feels good, not just one that looks busy.",
+  "You can begin again whenever you need."
+ ];
+ const TASKS_KEY="weeklyWins.tasks.v2", STATE_KEY="weeklyWins.state.v2";
+ const weekKey=()=>{
+  const d=new Date(); const day=(d.getDay()+6)%7; d.setHours(0,0,0,0); d.setDate(d.getDate()-day);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+ };
+ const safeRead=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+ let tasks=safeRead(TASKS_KEY,null);
+ if(!Array.isArray(tasks)){
+  tasks=sectionsData.map(s=>({id:s.id,name:s.name,emoji:s.emoji,items:s.tasks.map((name,i)=>({id:`${s.id}-${i}`,name}))}));
+ }
+ let state=safeRead(STATE_KEY,{week:"",checks:{},notes:""});
+ if(state.week!==weekKey()) state={week:weekKey(),checks:{},notes:""};
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const save=()=>{localStorage.setItem(TASKS_KEY,JSON.stringify(tasks));localStorage.setItem(STATE_KEY,JSON.stringify(state));};
+ const sectionRoot=document.getElementById("sections");
+ function render(){
+  const start=new Date(weekKey()+"T12:00:00");
+  const end=new Date(start);end.setDate(end.getDate()+6);
+  const fmt={month:"short",day:"numeric"};
+  document.getElementById("weekLabel").textContent=`Week of ${start.toLocaleDateString(undefined,fmt)} – ${end.toLocaleDateString(undefined,fmt)}`;
+  const weekNumber=Math.floor(start.getTime()/(7*24*60*60*1000));
+  document.getElementById("quoteText").textContent=quotes[((weekNumber%quotes.length)+quotes.length)%quotes.length];
+  sectionRoot.innerHTML="";
+  tasks.forEach(section=>{
+   const card=document.createElement("section");card.className="section";
+   const done=section.items.filter(t=>state.checks[t.id]).length;
+   card.innerHTML=`<div class="sectionhead"><span class="emoji">${esc(section.emoji)}</span><div class="sectiontitle">${esc(section.name)}</div><span class="count">${done}/${section.items.length}</span></div><div class="tasks"></div><form class="addtask"><input maxlength="85" placeholder="Add a task..." aria-label="Add task to ${esc(section.name)}"><button class="addbtn" type="submit" aria-label="Add task">+</button></form>`;
+   const taskRoot=card.querySelector(".tasks");
+   section.items.forEach(task=>{
+    const row=document.createElement("div");row.className="task"+(state.checks[task.id]?" done":"");
+    row.innerHTML=`<input type="checkbox" id="c-${esc(task.id)}" ${state.checks[task.id]?"checked":""}><label for="c-${esc(task.id)}">${esc(task.name)}</label><button class="iconbtn edit" type="button" title="Edit task" aria-label="Edit task">✎</button><button class="iconbtn del" type="button" title="Delete task" aria-label="Delete task">×</button>`;
+    row.querySelector("input").addEventListener("change",e=>{state.checks[task.id]=e.target.checked;save();render()});
+    row.querySelector(".edit").addEventListener("click",()=>{
+     const next=prompt("Edit this task:",task.name);
+     if(next!==null&&next.trim()){task.name=next.trim();save();render()}
+    });
+    row.querySelector(".del").addEventListener("click",()=>{
+     section.items=section.items.filter(t=>t.id!==task.id);delete state.checks[task.id];save();render();
+    });
+    taskRoot.appendChild(row);
+   });
+   card.querySelector("form").addEventListener("submit",e=>{
+    e.preventDefault();const input=card.querySelector("form input");const name=input.value.trim();if(!name)return;
+    section.items.push({id:`task-${Date.now()}-${Math.random().toString(16).slice(2)}`,name});save();render();
+   });
+   sectionRoot.appendChild(card);
+  });
+  const all=tasks.flatMap(s=>s.items),completed=all.filter(t=>state.checks[t.id]).length;
+  const pct=all.length?Math.round(completed/all.length*100):0;
+  document.getElementById("count").textContent=`${completed} of ${all.length} completed`;
+  document.getElementById("percent").textContent=`${pct}%`;
+  document.getElementById("fill").style.width=pct+"%";
+  document.getElementById("notes").value=state.notes||"";
+ }
+ document.getElementById("notes").addEventListener("input",e=>{state.notes=e.target.value;save()});
+ document.getElementById("clearChecks").addEventListener("click",()=>{state.checks={};save();render()});
+ save();render();
+ // If the page stays open over the weekly boundary, refresh into the new week.
+ setInterval(()=>{if(state.week!==weekKey()){state={week:weekKey(),checks:{},notes:""};save();render()}},60000);
+})();
+</script>
+</body>
+</html>
